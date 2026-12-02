@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palms Picklers</title>
+    <meta name="description" content="WDD 131 – Dynamic Web Fundamentals, Randy Paries, Palms Picklers">
+    <meta name="author" content="Randy Paries">
+    <link rel="stylesheet" href="styles/palmspicklers.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <script src="scripts/palmspicklers.js" defer></script>
+    <script src="scripts/roundrobin.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/pplogo.png" alt="Palms Picklers">
+        </div>
+        <div class="header-title">
+            <h1>Palms Picklers</h1>
+        </div>
+        <button id="menu" aria-label="Open menu"></button>
+        <nav class="navigation">
+            <a href="palmspicklers.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="gallery.html">Image Gallery</a>
+            <a aria-current="page" href="roundrobin.html">Round Robin</a>
+        </nav>
+    </header>
+    <main class="roundrobin">
+        <section>
+            <h2>Round Robin Builder</h2>
+            <input class="hidden" id="start-over" type="button" value="New Round Robin">
+            <form method="get" action="sentmessage.html">
+                <fieldset class="player-name">
+                    <label for="player-name">Player Name <span>*</span></label> <input id="player-name" type="text">
+                    <input id="add-player" type="button" value="Add Player">
+
+                </fieldset>
+                <fieldset >
+                     <h3>Players</h3>   <span class="min-needed">(Minimum of 4 needed)</span>
+                     <div class="players-container">
+                        <span id="no-players">No Players added yet</span>
+                        <ul id="players-list">
+                        </ul>       
+                     </div>
+                     <div class="generate">
+                        <label for="games"><input id="games" min="1" step="1" type="number" required> # of Games <span>*</span></label>
+                        <label for="courts"><input id="courts" min="1" step="1" type="number" required> # of Courts <span>*</span></label>
+                        <input class="hidden" id="generate-game" type="button" value="Generate Games" disabled>
+                     </div>
+
+                </fieldset>
+                <fieldset id="games-container">
+                </fieldset>
+
+            </form>
+            <div id="rr-info">
+
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; <span id="currentyear"></span> &#x1F335; Randy Paries &#x1F335; Arizona</p>
+        <p id="lastModified"></p>
+    </footer>
+
+</body>
+
+</html>
