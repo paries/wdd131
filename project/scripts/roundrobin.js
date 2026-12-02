@@ -7,6 +7,8 @@ const noPlayersSpan = document.querySelector("#no-players");
 const playersList = document.querySelector("#players-list"); 
 const gamesContainer = document.querySelector("#games-container");
 const rrInfoDiv = document.querySelector('#rr-info');
+const addMessage = document.querySelector('#add-message');
+const playerNameInput = document.querySelector("#player-name")
 let players = [];
 let games = 0;
 let courts = 0;
@@ -16,6 +18,14 @@ if (rrInfoDiv) {
     rrInfoDiv.textContent = `Round Robins created: ${roundRobinsCreatedCnt}`;
 }
 
+const isNameDuplicate = function (newName) {
+    for (let i = 0; i < players.length; i++) {
+        if (players[i].name.trim().toLowerCase() == newName.trim().toLowerCase() ) {
+            return true;
+        }
+    }    
+    return false;
+}
 
 const enableGenerateButton = function () {
     if (games > 0 && courts > 0) {
@@ -61,10 +71,24 @@ startOverButton.addEventListener("click", () => {
     startOverButton.classList.add("hidden");
 });
 
+playerNameInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault(); 
+        addPlayerButton.click();
+    }
+});
 
 addPlayerButton.addEventListener("click", () => {
-    const newPlayer = document.querySelector("#player-name").value.trim();
+    const newPlayer = playerNameInput.value.trim();
     if (newPlayer === "") return;
+    if (isNameDuplicate(newPlayer)) {
+        addMessage.textContent = "Please add more to the name. This name already exists";
+        return;
+    }
+    if (addMessage.textContent) {
+        addMessage.textContent = "";
+    }
+
     const li = document.createElement("li");
     li.textContent = newPlayer;
     playersList.append(li);
@@ -79,7 +103,7 @@ addPlayerButton.addEventListener("click", () => {
         enableGenerateButton();
     }
 
-    document.querySelector("#player-name").value = '';
+    playerNameInput.value = '';
 });
 
 generateGameButton.addEventListener("click", () => {

@@ -36,7 +36,7 @@ footer {
 }
 
 header{
-    position: relative;;
+    position: relative;
     background-color: var(--header-footer-bg-color);
     color: var(--default-header-font-color);
     display: grid;
@@ -70,7 +70,7 @@ header h1{
     flex-direction: column;
     justify-content: space-evenly; 
     list-style: none;
-    color: var(--title-color);
+    color: var(--nav-font-color);
     background-color: var(--header-footer-bg-color);
 }
 
@@ -82,7 +82,7 @@ header h1{
     text-decoration: none;
     color: var(--nav-font-color);
     font-weight: 500;
-    border-bottom: 1px solid #000;;
+    border-bottom: 1px solid #000;
 }
 
 .navigation a:last-child {
@@ -91,7 +91,7 @@ header h1{
 
 .navigation a:hover {
     font-weight: 600;
-    color: var(--title-color);
+    color: var(--nav-font-color);
 } 
 
 #menu {
@@ -108,18 +108,18 @@ header h1{
 #menu::before {
     content: "☰";
     font-size: 2.5rem;
-    color: var(--title-color);
+    color: var(--default-header-font-color);
     cursor: pointer;
 }
 
 #menu.open::before {
     content: "☰";
     color: #000;
-    background-color: var(--nav-background-color);
+    background-color: var(--default-header-font-color);
 }
 
 .navigation.open {
-    background-color: var(--nav-background-color);
+    background-color: var(--default-header-font-color);
     position: absolute;
     right: 35px;
     width: 150px;
@@ -142,7 +142,7 @@ header h1{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    height: 500px;
+    min-height: 500px;
 }
 
 .home-page h2{
@@ -174,7 +174,7 @@ main section article p{
 .contact {
     padding: 20px;
     border: 1px solid var(--header-footer-bg-color);
-    height: 500px;
+    min-height: 500px;
     border-radius: 5px;
 }
 
@@ -188,7 +188,7 @@ main section article p{
 
 .contact fieldset {
     text-align: left;
-    padding: 10px;;
+    padding: 10px;
     border-radius: 5px;
 }
 
@@ -214,7 +214,7 @@ main section article p{
 
 input[type="button"],
 input[type="email"],
-input[type="phone"],
+input[type="tel"],
 input[type="text"],
 input[type="number"],
 input[type="submit"] {
@@ -236,7 +236,9 @@ textarea {
     background-color: var(--section-background-color);
     padding: 0;
 }
-
+.gallery{
+    text-align: center;
+}
 .gallery div{
     margin: 10px;
     display: grid;
@@ -262,14 +264,18 @@ textarea {
     padding: 5px;
 }
 
-.roundrobin input[type="button"],
+.roundrobin #add-message{
+    color: rgb(127, 30, 30);
+}
+
+/* .roundrobin input[type="button"], */
 .roundrobin input[type="email"],
-.roundrobin input[type="phone"],
+.roundrobin input[type="tel"],
 .roundrobin input[type="number"],
 .roundrobin input[type="submit"] {
     padding: .75rem;
     border-radius: 6px;
-    width: 20px;;
+    width: 20px;
     font-size: 1.1rem;
 }
 
@@ -324,11 +330,11 @@ textarea {
 }
 
 .roundrobin h3 {
-    font-weight: 600;
+    font-weight: 700;
     display: inline-block;
 }
 .roundrobin .min-needed {
-    font-weight: 200;
+    font-weight: 400;
     margin-left: 10px;
     font-style: italic;
 }
@@ -383,10 +389,10 @@ footer {
         height: 110px;
     }
  
-    header .logo {
+    /* header .logo {
         position: absolute;
         margin: 5px;
-    }
+    } */
 
     header img {
         height: 100px;
@@ -415,16 +421,15 @@ footer {
         display: flex;
         flex-direction: row;
         justify-content: space-evenly;
-        align-items: right;
+        align-items: flex-end;
         margin-left: 200px;
     }
 
     .navigation a {
-        color: white;
         display: inline-block;
         padding: 1px 0.5rem;
         font-size: 1.1rem;
-        font-weight: 200;
+        font-weight: 400;
         text-decoration: none;
         color: var(--header-link-color);
     }
@@ -441,8 +446,7 @@ footer {
         margin-left: 2px;
     }
 
-    main section article {
-        margin: 10px auto;
+    /* main section article {
         background-color: color-mix(in srgb, var(--body-background-color) 85%, transparent);
         border-radius: 5px;
         padding: 20px;
@@ -450,7 +454,7 @@ footer {
         width: 30em;
         border: 2px solid var(--buttons-background-color);
         line-height: 1.3em;
-        font-weight: 500;
+        font-weight: 400;
         font-size: 1rem;
-    }
+    } */
 }

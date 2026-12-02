@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Palms Picklers</title>
+    <title>Palms Picklers::Round Robin Builder</title>
     <meta name="description" content="WDD 131 – Dynamic Web Fundamentals, Randy Paries, Palms Picklers">
     <meta name="author" content="Randy Paries">
     <link rel="stylesheet" href="styles/palmspicklers.css">
@@ -25,7 +25,7 @@
         <div class="header-title">
             <h1>Palms Picklers</h1>
         </div>
-        <button id="menu" aria-label="Open menu"></button>
+        <button id="menu" aria-label="Open menu" aria-expanded="false"></button>
         <nav class="navigation">
             <a href="palmspicklers.html">Home</a>
             <a href="contact.html">Contact Us</a>
@@ -39,14 +39,14 @@
             <input class="hidden" id="start-over" type="button" value="New Round Robin">
             <form method="get" action="sentmessage.html">
                 <fieldset class="player-name">
-                    <label for="player-name">Player Name <span>*</span></label> <input id="player-name" type="text">
+                    <label for="player-name">Player Name</label> <input id="player-name" type="text">
                     <input id="add-player" type="button" value="Add Player">
-
+                    <p id="add-message"></p>    
                 </fieldset>
                 <fieldset >
                      <h3>Players</h3>   <span class="min-needed">(Minimum of 4 needed)</span>
                      <div class="players-container">
-                        <span id="no-players">No Players added yet</span>
+                        <span id="no-players">No players added yet</span>
                         <ul id="players-list">
                         </ul>       
                      </div>
