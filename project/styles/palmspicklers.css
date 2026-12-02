@@ -236,6 +236,11 @@ textarea {
     background-color: var(--section-background-color);
     padding: 0;
 }
+
+.submit-container input[type="submit"]{
+    background-color: var(--buttons-background-color);
+}
+
 .gallery{
     text-align: center;
 }
