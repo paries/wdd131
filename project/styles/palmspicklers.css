@@ -146,17 +146,24 @@ header h1{
 }
 
 .home-page h2{
-    border: 2px solid var(--buttons-background-color);
+    border: 1px solid var(--buttons-background-color);
     background-color: color-mix(in srgb, var(--body-background-color) 85%, transparent);
     width: 250px; 
     text-align: center;
     border-radius: 5px;
     margin: auto;
     font-size: 1.4em;
+    padding: 10px;
+}
+
+main section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 main section article{
-    margin: 10px auto;
+    margin: auto;
     background-color: color-mix(in srgb, var(--body-background-color) 85%, transparent); 
     border-radius: 5px;
     padding: 20px;
