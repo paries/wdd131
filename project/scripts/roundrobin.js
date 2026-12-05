@@ -35,10 +35,10 @@ const enableGenerateButton = function () {
     }    
 }
 
-const resetAssigned = function(){
-    for (let i = 0; i < players.length; i++) {
-        players[i].assigned = false;
-    }
+const resetAssigned = function () {
+    players.forEach((player, index, array) => {
+        player.assigned = false;
+    });
 }
 
 const getNextFour = function () {
